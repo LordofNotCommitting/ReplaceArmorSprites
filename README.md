@@ -26,6 +26,8 @@ To see armor ID, you can use console command mod and use command "itemscan".
 Beware as using console command will invalidate achievement progress on said save. Either do NOT save after using console command or use console command on separate save. Or use wiki to get armor ID once it gets updated to 1.0.
 
 Changelog:
+v1.04:
+Broken due to Quasimorph 1.1 update. Now fixed.
 
 v1.03:
 Probably new patch or existing bug made hair show up on helmets when it shouldn't. fixed.
