@@ -22,6 +22,12 @@ namespace replacearmorsprites
 
         public static bool Prefix(bool forceBareHands, Creature3dView __instance)
         {
+
+            if (__instance._visual == null)
+            {
+                return true;
+            }
+
             if (!bool_load_tsv_status) {
 
                 string ModAssemblyName = Assembly.GetExecutingAssembly().GetName().Name;
@@ -32,6 +38,7 @@ namespace replacearmorsprites
                 tsvFilePath = Path.Combine(ModPersistenceFolder, Plugin.tsv_filename);
 
                 ReplacementMap = LoadArmorReplacementTSV(tsvFilePath);
+                Plugin.Logger.Log("tsv file content is " + ReplacementMap);
 
                 var temp_Entries = new List<KeyValuePair<string, string>>();
 
@@ -51,6 +58,8 @@ namespace replacearmorsprites
                 }
 
                 bool_load_tsv_status = true;
+
+                Plugin.Logger.Log("tsv file content is " + ReplacementMap);
             }
 
             //if pc
@@ -65,7 +74,7 @@ namespace replacearmorsprites
                     // Fast dictionary lookup instead of looping through all keys
                     if (ReplacementMap.TryGetValue(first_before_mod.Id, out string toId))
                     {
-                        //Plugin.Logger.Log($"Proccing replacement for {first_before_mod.Id} -> {toId}");
+                        Plugin.Logger.Log($"Proccing replacement for {first_before_mod.Id} -> {toId}");
 
                         // Construct the new pickup item instance
                         first = new PickupItem(toId, 1, 1);
@@ -106,6 +115,8 @@ namespace replacearmorsprites
                         Plugin.Logger.LogWarning($"Could not locate ArmorDescriptor for item '{first.Id}'.");
                     }
                 }
+
+                Plugin.Logger.Log("torso pass ");
 
 
                 BasePickupItem first2_before_mod = __instance._inventory.LeggingsSlot.First;
@@ -337,8 +348,8 @@ namespace replacearmorsprites
                 Plugin.Logger.Log($"TSV file found at: {path}");
             }
 
-                // Handles \r\n, \n, and \r automatically across OS environments
-                string[] lines = File.ReadAllLines(path);
+            // Handles \r\n, \n, and \r automatically across OS environments
+            string[] lines = File.ReadAllLines(path);
 
             //Plugin.Logger.Log($"raw:" + lines);
             // Skip line 0 (Header: FromArmorID    ToArmorID)
